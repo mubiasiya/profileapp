@@ -21,16 +21,11 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class MyHomePage extends StatefulWidget {
+class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key, required this.title});
 
   final String title;
 
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -40,7 +35,7 @@ class _MyHomePageState extends State<MyHomePage> {
         centerTitle: true,
 
         title: Text(
-          widget.title,
+          title,
           style: TextStyle(
             color: Colors.black,
             fontWeight: FontWeight.w300,
@@ -48,84 +43,105 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
         ),
       ),
-      body: Center(
-        child: Column(
-          children: [
-            SizedBox(height: 100),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: 370, width: 40),
-                CircleAvatar(
-                  backgroundColor: Colors.red[100],
-                  radius: 100,
-                  child: Image.network(
-                    'https://th.bing.com/th/id/OIP._32M20QZ2_4OnsoFzIRfdAHaHa?w=173&h=180&c=7&r=0&o=7&dpr=1.4&pid=1.7&rm=3',
-                    width: 120,
-                    height: 120,
-                    fit: BoxFit.cover,
+      body: Container(
+        margin: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.black, width: 1),
+        ),
+        child: Center(
+          child: Column(
+            children: [
+              SizedBox(height: 100),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 370, width: 40),
+                  CircleAvatar(
+                    backgroundColor: Colors.red[50],
+                    radius: 100,
+                    child: Image.asset(
+                      'assets/mubi.jpg',
+                      width: 120,
+                      height: 120,
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                ),
-                SizedBox(height: 100),
-                Column(
-                  children: [
-                    Text(
-                      'Asiyath Mubeena',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                    ),
-                    Text(
-                      'asiyathmubeena04@gmail.com',
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: Colors.blue[900],
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                    Text(
-                      '999555844',
-                      style: TextStyle(
-                        fontSize: 17,
-                        color: Colors.black,
-                        fontStyle: FontStyle.normal,
-                      ),
-                    ),
-                    Text(
-                      'Addressline 1\nAddressline  2 \nkerala 671123',
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: Colors.black,
-                        fontStyle: FontStyle.normal,
-                      ),
-                    ),
-                    Column(
-                      children: [
-                        Text(
-                          'I am a Flutter developer....',
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: Colors.black,
-                            fontStyle: FontStyle.normal,
-                          ),
+                  SizedBox(height: 100),
+                  Column(
+                    children: [
+                      Text(
+                        'Asiyath Mubeena',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
                         ),
-                        TextButton(onPressed: (){
-                          Navigator.push(context, MaterialPageRoute(builder: (context)=>Mydetails()));
-                        },
-                         child: Text('View more',style: TextStyle(color: Colors.red[800]),)),
+                      ),
+                      Text(
+                        'asiyathmubeena04@gmail.com',
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: Colors.blue[900],
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                      Text(
+                        '999555844',
+                        style: TextStyle(
+                          fontSize: 17,
+                          color: Colors.black,
+                          fontStyle: FontStyle.normal,
+                        ),
+                      ),
+                      Text(
+                        'Addressline 1\nAddressline  2 \nkerala 671123',
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: Colors.black,
+                          fontStyle: FontStyle.normal,
+                        ),
+                      ),
+                      Column(
+                        children: [
+                          Text(
+                            'I am a Flutter developer....',
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: Colors.black,
+                              fontStyle: FontStyle.normal,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => Mydetails(),
+                                ),
+                              );
+                            },
+                            child: Text(
+                              'View more',
+                              style: TextStyle(color: Colors.red[800]),
+                            ),
+                          ),
 
-                        SizedBox(height: 100,),
-                      
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ],
+                          SizedBox(height: 100),
+
+                          const Divider(
+                            height: 1,
+                            thickness: 1,
+                            color: Colors.black,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ), // This trailing comma makes auto-formatting nicer for build methods.
     );
